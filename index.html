@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harshal Patil | Data Analyst Portfolio</title>
+    <title>Harshal Patil | Functional Business Analyst &amp; Product Portfolio</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
     <style>
         * { box-sizing: border-box; }
-        
+
+        html { scroll-behavior: smooth; }
+
         body {
             margin: 0;
             font-family: 'Poppins', sans-serif;
@@ -23,6 +24,8 @@
 
         #particles-js {
             position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             z-index: -1;
@@ -34,14 +37,17 @@
             align-items: center;
             padding: 15px 5%;
             position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            background: rgba(15, 23, 42, 0.9);
+            background: rgba(15, 23, 42, 0.92);
             backdrop-filter: blur(10px);
             z-index: 999;
             border-bottom: 1px solid #1e293b;
         }
 
-        nav .logo { font-weight: 700; color: white; font-size: 1.2rem; }
+        nav .logo { font-weight: 700; color: white; font-size: 1.2rem; letter-spacing: 1px; }
+        nav .logo span { color: #38bdf8; }
 
         nav .nav-links a {
             color: #cbd5e1;
@@ -54,13 +60,13 @@
         nav .nav-links a:hover { color: #38bdf8; }
 
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 20px;
+            padding: 90px 20px 20px;
         }
 
         .hero h1 { font-size: clamp(40px, 8vw, 70px); color: white; margin: 0; }
@@ -68,19 +74,65 @@
 
         .typewriter {
             color: #38bdf8;
-            font-size: 24px;
+            font-size: clamp(18px, 3vw, 24px);
             margin-top: 10px;
             font-weight: 500;
+            min-height: 36px;
+        }
+
+        .hero-subtitle {
+            max-width: 700px;
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            margin-top: 28px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-outline {
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+        }
+
+        .btn-outline:hover {
+            background: rgba(56, 189, 248, 0.12);
+            transform: translateY(-2px);
         }
 
         .container {
             max-width: 1100px;
             margin: auto;
-            padding: 80px 20px;
+            padding: 60px 20px;
         }
 
         .section-title {
-            font-size: 36px;
+            font-size: 34px;
             margin-bottom: 40px;
             color: white;
             text-align: center;
@@ -96,10 +148,36 @@
             margin: 10px auto;
         }
 
-        /* Experience Timeline Styles */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .metric-card {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        .metric-card h3 {
+            margin: 0;
+            font-size: 2rem;
+            color: #38bdf8;
+        }
+
+        .metric-card p {
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
         .experience-container {
             position: relative;
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
             padding: 20px 0;
         }
@@ -122,7 +200,7 @@
             padding: 25px;
             border-radius: 12px;
             margin-bottom: 30px;
-            border: 1px solid rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.12);
             transition: 0.3s;
         }
 
@@ -148,6 +226,7 @@
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
+            gap: 8px;
             margin-bottom: 10px;
         }
 
@@ -155,24 +234,26 @@
         .exp-header span { color: #38bdf8; font-weight: 500; font-size: 0.9rem; }
 
         .exp-list { padding-left: 20px; margin-top: 10px; color: #94a3b8; }
-        .exp-list li { margin-bottom: 8px; font-size: 0.95rem; }
+        .exp-list li { margin-bottom: 9px; font-size: 0.95rem; line-height: 1.6; }
 
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 18px;
         }
 
         .skill {
             background: #1e293b;
-            padding: 20px;
+            padding: 20px 15px;
             border-radius: 10px;
             text-align: center;
+            border: 1px solid transparent;
             transition: 0.3s;
         }
 
         .skill:hover { transform: translateY(-5px); border: 1px solid #38bdf8; }
-        .skill i { font-size: 32px; color: #38bdf8; margin-bottom: 10px; }
+        .skill i { font-size: 30px; color: #38bdf8; margin-bottom: 10px; }
+        .skill p { margin: 0; font-size: 0.92rem; font-weight: 500; color: #e2e8f0; }
 
         .filter-buttons { text-align: center; margin-bottom: 30px; }
         .filter-buttons button {
@@ -194,22 +275,44 @@
 
         .projects {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
             gap: 25px;
         }
 
         .project {
             background: #1e293b;
-            padding: 20px;
+            padding: 24px;
             border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             transition: 0.3s;
         }
 
-        .project:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
-        .project h3 { color: white; margin-top: 15px; }
-        .project a { color: #38bdf8; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+        .project:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
 
-        /* Certificate Styles */
+        .project-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .project h3 { color: white; margin: 5px 0 10px; font-size: 1.15rem; }
+        .project p { color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px; }
+        .project a { color: #38bdf8; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+        .project a:hover { text-decoration: underline; }
+
         .cert-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -218,7 +321,6 @@
 
         .cert {
             background: #1e293b;
-            padding: 0; /* Removing padding to allow link to fill space */
             border-radius: 8px;
             transition: 0.3s;
             border: 1px solid transparent;
@@ -238,30 +340,32 @@
             text-decoration: none;
             width: 100%;
             height: 100%;
+            font-size: 0.92rem;
         }
 
         .cert a::before { content: '🏆'; font-size: 1.2rem; }
 
-        .contact { text-align: center; margin-top: 50px; }
-        .contact a { margin: 0 15px; font-size: 28px; color: #38bdf8; transition: 0.3s; }
+        .contact { text-align: center; margin-top: 30px; }
+        .contact a { margin: 0 15px; font-size: 28px; color: #38bdf8; transition: 0.3s; text-decoration: none; }
         .contact a:hover { color: white; }
 
         footer {
             text-align: center;
-            padding: 40px;
+            padding: 35px 20px;
             margin-top: 50px;
             border-top: 1px solid #1e293b;
+            color: #94a3b8;
+            font-size: 0.9rem;
         }
 
-        /* CHANGED: Fixed visibility for Mobile Buttons */
         @media (max-width: 768px) {
             nav {
                 flex-direction: column;
                 padding: 10px;
             }
-            nav .nav-links { 
-                display: flex; 
-                flex-wrap: wrap; 
+            nav .nav-links {
+                display: flex;
+                flex-wrap: wrap;
                 justify-content: center;
                 margin-top: 10px;
             }
@@ -269,7 +373,10 @@
                 margin: 5px 10px;
                 font-size: 0.85rem;
             }
-            .hero h1 { font-size: 45px; }
+            .hero { padding-top: 125px; }
+            .hero h1 { font-size: 44px; }
+            .experience-item { margin-left: 38px; padding: 20px; }
+            .experience-item::before { left: -25px; }
         }
     </style>
 </head>
@@ -278,12 +385,12 @@
     <div id="particles-js"></div>
 
     <nav>
-        <div class="logo">HP</div>
+        <div class="logo">HARSHAL<span>.BA</span></div>
         <div class="nav-links">
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
             <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
+            <a href="#projects">Case Studies</a>
             <a href="#certs">Certificates</a>
             <a href="#contact">Contact</a>
         </div>
@@ -292,117 +399,173 @@
     <section class="hero">
         <h1>Harshal <span>Patil</span></h1>
         <div class="typewriter"><span id="typed"></span></div>
+        <p class="hero-subtitle">
+            Bridging business intent and engineering execution across large-scale Telecom and BFSI product launches—specializing in BRDs, FRDs, BPMN 2.0 workflows, Agile user stories, and SQL/BI reconciliation.
+        </p>
+        <div class="hero-cta">
+            <a href="#projects" class="btn-primary">Explore BA Case Studies</a>
+            <a href="https://app.notion.com/p/Harshal-Patil-Functional-Business-Analyst-Product-Portfolio-4234b03516fb803e8d01f6de463d219c?source=copy_link" target="_blank" rel="noopener noreferrer" class="btn-outline">Notion BA Artifacts</a>
+        </div>
     </section>
 
     <div class="container">
-        
+
         <section id="about">
             <h2 class="section-title">About Me</h2>
-            <p style="text-align:center; max-width:800px; margin:auto; line-height: 1.8;">
-               I’m a data enthusiast with 2.8+ years of professional experience, currently working as a Senior Executive at Jio. I specialize in Excel, SQL, and Power BI, using data analysis and visualization to transform complex datasets into meaningful insights that support better decision-making.
+            <p style="text-align:center; max-width:840px; margin:auto; line-height: 1.8;">
+                Functional Business Analyst with <strong>3.5+ years of enterprise experience</strong> across <strong>Telecom &amp; Digital Ecosystems (Reliance Jio)</strong> and <strong>BFSI / Life Insurance (Wipro Limited)</strong>. I translate ambiguous commercial goals into sprint-ready specifications—spanning BRDs, FRDs, BPMN 2.0 process models, Agile Scrum user stories (Given-When-Then), and Requirements Traceability Matrices (RTM)—while leading cross-functional stakeholder alignment, UAT Go/No-Go sign-offs, and SQL/Power BI data reconciliation.
             </p>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>3.5+</h3>
+                    <p>Years in Telecom &amp; BFSI</p>
+                </div>
+                <div class="metric-card">
+                    <h3>60+</h3>
+                    <p>Commercial Product Launches</p>
+                </div>
+                <div class="metric-card">
+                    <h3>13+</h3>
+                    <p>Pre-Launch Logic Gaps Closed</p>
+                </div>
+                <div class="metric-card">
+                    <h3>25%</h3>
+                    <p>Reporting Effort Automated</p>
+                </div>
+            </div>
         </section>
 
         <section id="experience" style="margin-top: 80px;">
             <h2 class="section-title">Professional Experience</h2>
-            
+
             <div class="experience-container">
                 <div class="experience-item">
                     <div class="exp-header">
-                        <h3>Senior Executive</h3>
-                        <span>Reliance Jio Infocomm Limited | July 2024 - Present</span>
+                        <h3>Senior Executive — Product &amp; Revenue Assurance</h3>
+                        <span>Reliance Jio Infocomm Limited | July 2024 – Present</span>
                     </div>
                     <ul class="exp-list">
-                        <li>Developed and maintained automated Power BI dashboards to monitor revenue leakage and fraud patterns, reducing manual reporting time by 85% and increasing data visibility for stakeholders.</li>
-                        <li>Automated weekly revenue reconciliation reports using Power Query and DAX, reducing manual processing time by 20+ hours per week.</li>
-                        <li>Prevented significant revenue leakage by identifying and resolving 15+ critical billing logic bugs during the UAT phase of 50+ product launches, including the high-profile <b>Jio-Gemini AI integration</b>.</li>
-                        <li>Managed end-to-end data validation for bundled OTT offerings (JioHotstar, Netflix), reconciling partner subscription data with billing systems to improve entitlement accuracy.</li>
-                        <li>Utilized SQL to query large-scale telecommunications datasets, identifying anomalies and trends in subscriber behavior to mitigate financial risks.</li>
+                        <li>Conducted line-by-line BRD/FRD gap analysis and product catalog validation across <strong>60+ mobility plans, 35+ promotional campaigns, and bundled OTT/AI offerings</strong> (Jio-Gemini AI, JioHotstar, Netflix, Amazon Prime), identifying and closing <strong>13+ critical pre-launch logic and billing gaps</strong> before production sync.</li>
+                        <li>Authored structured Gherkin acceptance criteria, built Requirements Traceability Matrices (RTM), and led end-to-end UAT validation and Go/No-Go launch sign-offs across compressed 1-week Agile release cycles.</li>
+                        <li>Led cross-functional stakeholder alignment with Product Managers, Billing Engineering, and third-party integration teams to resolve mid-cycle plan migration, recharge reversal, and entitlement clawback edge cases, tracking PLM features in Azure DevOps.</li>
+                        <li>Built backend SQL validation queries and automated Power BI / Advanced Excel trackers (XLOOKUP, Pivot Tables, Macros) to reconcile subscriber activations against partner entitlements, reducing manual reporting effort by <strong>25%</strong>.</li>
                     </ul>
                 </div>
 
                 <div class="experience-item">
                     <div class="exp-header">
-                        <h3>Project Engineer</h3>
-                        <span>Wipro Limited | March 2022 - February 2023</span>
+                        <h3>Project Engineer — BFSI Functional &amp; Quality Assurance</h3>
+                        <span>Wipro Limited | March 2022 – February 2023</span>
                     </div>
                     <ul class="exp-list">
-                       <li>Performed exploratory data analysis on policyholder and claims datasets for <b>Aviva Life Insurance</b> to identify premium payment trends and improve retention.</li>
-                        <li>Executed rigorous data validation and cleansing on high-volume insurance records, ensuring 100% data integrity for financial audits.</li>
-                        <li>Conducted detailed data cleansing in Excel, leading to a 20% increase in data accuracy and consistency across large datasets.</li>
-                        <li>Analyzed historical claims data using SQL and Excel to identify seasonal trends in policy lapses, providing actionable insights for the customer retention team.</li>
+                        <li>Executed Change Request (CR) impact analysis across <strong>Aviva Life Insurance</strong> policy issuance, renewals, premium processing, and claims modules, mapping As-Is vs. To-Be workflows in Confluence and MS Visio.</li>
+                        <li>Authored functional test scenarios from business specifications and validated REST API / XML payloads alongside policy state transitions during SIT and UAT, driving <strong>45+ defects</strong> to closure in Jira.</li>
+                        <li>Partnered closely with onshore Business Analysts and offshore engineering squads during Agile Scrum ceremonies and backlog grooming to clarify functional ambiguities and prevent regression defects.</li>
+                        <li>Executed SQL and Advanced Excel data integrity audits across high-volume policyholder records to support accurate renewal and retention reporting.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
         <section id="skills" style="margin-top: 80px;">
-            <h2 class="section-title">Skills</h2>
+            <h2 class="section-title">Core Competencies</h2>
             <div class="skills-grid">
-                <div class="skill"><i class="fas fa-database"></i><p>SQL</p></div>
-                <div class="skill"><i class="fas fa-chart-bar"></i><p>Power BI</p></div>
-                <div class="skill"><i class="fas fa-table"></i><p>Advanced Excel</p></div>
-                <div class="skill"><i class="fab fa-python"></i><p>Python</p></div>
-                 <div class="skill"><i class="fab fa-microsoft"></i><p>Azure DevOps</p></div>
-                <div class="skill"><i class="fas fa-eye"></i><p>Data Visualization</p></div>
-<div class="skill"><i class="fas fa-sync-alt"></i><p>ETL Processing</p></div>
-<div class="skill"><i class="fas fa-search-dollar"></i><p>Fraud Analytics</p></div>
-<div class="skill"><i class="fas fa-lightbulb"></i><p>Data Storytelling</p></div>
-                
+                <div class="skill"><i class="fas fa-file-signature"></i><p>BRD, FRD &amp; SRS</p></div>
+                <div class="skill"><i class="fas fa-project-diagram"></i><p>BPMN 2.0 &amp; Swimlanes</p></div>
+                <div class="skill"><i class="fas fa-tasks"></i><p>Agile Scrum &amp; Gherkin</p></div>
+                <div class="skill"><i class="fas fa-clipboard-check"></i><p>RTM &amp; UAT Sign-Off</p></div>
+                <div class="skill"><i class="fas fa-exchange-alt"></i><p>Gap &amp; CR Impact Analysis</p></div>
+                <div class="skill"><i class="fas fa-users"></i><p>Stakeholder Management</p></div>
+                <div class="skill"><i class="fas fa-database"></i><p>SQL Validation</p></div>
+                <div class="skill"><i class="fas fa-chart-bar"></i><p>Power BI &amp; DAX</p></div>
+                <div class="skill"><i class="fas fa-table"></i><p>Advanced Excel &amp; Macros</p></div>
+                <div class="skill"><i class="fas fa-code-branch"></i><p>REST API &amp; JSON Specs</p></div>
+                <div class="skill"><i class="fab fa-microsoft"></i><p>Azure DevOps &amp; Jira</p></div>
+                <div class="skill"><i class="fas fa-rocket"></i><p>Product Launch Governance</p></div>
             </div>
         </section>
 
         <section id="projects" style="margin-top: 80px;">
-            <h2 class="section-title">Projects</h2>
+            <h2 class="section-title">Featured Case Studies &amp; Projects</h2>
             <div class="filter-buttons">
                 <button class="active" onclick="filterSelection('all', this)">All</button>
+                <button onclick="filterSelection('ba', this)">Business Analysis</button>
                 <button onclick="filterSelection('powerbi', this)">Power BI</button>
                 <button onclick="filterSelection('excel', this)">Excel</button>
-                <button onclick="filterSelection('sql', this)">SQL / Other</button>
             </div>
 
             <div class="projects">
-                <div class="project excel">
-                    <h3>E-Commerce Sales Analysis</h3>
-                    <p>End-to-end dashboard tracking order trends and customer demographics.</p>
-                    <a href="https://www.novypro.com/project/ecommerce-sales-dashboard-power-bi-2">Live Link</a>
+                <div class="project ba">
+                    <div>
+                        <span class="project-tag">FinTech BA • Underwriting &amp; APIs</span>
+                        <h3>MSME Instant Loan Underwriting &amp; Disbursal Engine</h3>
+                        <p>Complete BRD, FRD, BPMN 2.0 swimlanes, and REST API specs for ₹50K–₹5L digital lending covering KYC/GST/Account Aggregator consent, credit-scoring decision tables, IMPS/NEFT disbursal, NACH mandate retries, and DPDP compliance.</p>
+                    </div>
+                    <a href="https://app.notion.com/p/Case-Study-2-Small-Ticket-MSME-Instant-Loan-Underwriting-Disbursal-Engine-BRD-FRD-Credit-Deci-4244b03516fb803c92f3d92b630d02ca" target="_blank" rel="noopener noreferrer">View BA Case Study →</a>
                 </div>
-                <div class="project powerbi">
-    <h3>Samsung Supply Chain & Logistics Analytics</h3>
-    <p>End-to-end logistics dashboard analyzing $186M+ revenue, supplier lead times, and inventory stock levels.</p>
-    <a href="https://github.com/HarshalPatil7698/Supply-Chain-Logistics-Analytics-Dashboard">View Report</a>
-</div>
-                <div class="project powerbi">
-                    <h3>Sales & Financial Analytics</h3>
 
-                    <p>FMCG domain report focusing on net sales and profit margins.</p>
+                <div class="project ba">
+                    <div>
+                        <span class="project-tag">Product BA • BRD / FRD / BPMN</span>
+                        <h3>Family Safety &amp; Parental Governance Ecosystem</h3>
+                        <p>End-to-end BA case study for a two-app safety ecosystem featuring consent-driven device pairing caps, 15-rule Business Rules Engine, coercion-safe SOS closure, Gherkin stories, RTM, and SQL funnel audit queries.</p>
+                    </div>
+                    <a href="https://app.notion.com/p/Harshal-Patil-Functional-Business-Analyst-Product-Portfolio-4234b03516fb803e8d01f6de463d219c?source=copy_link" target="_blank" rel="noopener noreferrer">View BA Case Study →</a>
+                </div>
 
-                    <a href="https://github.com/HarshalPatil7698/Sales-and-Financial-Analytics-Using-Excel?tab=readme-ov-file">View Report</a>
+                <div class="project ba">
+                    <div>
+                        <span class="project-tag">BFSI • Wireframes &amp; UX Flows</span>
+                        <h3>Life Insurance Self-Service Portal Prototypes</h3>
+                        <p>Functional wireframes and user journey flows designed for Aviva Life Insurance policyholder servicing, premium renewals, and endorsement requests.</p>
+                    </div>
+                    <a href="https://github.com/HarshalPatil7698/Prototype_Wireframe_Project/tree/main" target="_blank" rel="noopener noreferrer">View Wireframes →</a>
                 </div>
+
                 <div class="project powerbi">
-                   <h3>IPL Analysis Dashboard</h3>
-                    <p>Interactive Power BI dashboard for 2008-2024 match statistics.</p>
-                    <a href="https://www.novypro.com/project/ipl-analysis-dashboard-power-bi-1">Live Link</a>
+                    <div>
+                        <span class="project-tag">Power BI • Banking Risk</span>
+                        <h3>European Bank Customer Churn &amp; Risk Analytics</h3>
+                        <p>End-to-end Power BI dashboard analyzing 10,000 customer records across churn drivers, credit risk segmentation, and retention KPIs using Star Schema and DAX.</p>
+                    </div>
+                    <a href="https://github.com/HarshalPatil7698/Customer_Churn_Analysis" target="_blank" rel="noopener noreferrer">View Dashboard →</a>
                 </div>
+
                 <div class="project powerbi">
-                    <h3>Adventure Work Cycle Report</h3>
-                    <p>Detailed manufacturing and sales analytics for bike products.</p>
-                    <a href="https://www.novypro.com/project/adventure-work-cycle-report">Live Link</a>
+                    <div>
+                        <span class="project-tag">Power BI • Supply Chain</span>
+                        <h3>Samsung Supply Chain &amp; Logistics Analytics</h3>
+                        <p>End-to-end logistics dashboard analyzing $186M+ revenue, supplier lead times, and regional inventory stock levels.</p>
+                    </div>
+                    <a href="https://github.com/HarshalPatil7698/Supply-Chain-Logistics-Analytics-Dashboard" target="_blank" rel="noopener noreferrer">View Report →</a>
                 </div>
-                <div class="project sql">
-                    <h3>Insurance Portal Wireframes</h3>
-                    <p>User-service portal prototypes for Aviva Life Insurance clients.</p>
-                    <a href="https://github.com/HarshalPatil7698/Prototype_Wireframe_Project/tree/main">View Case Study</a>
-                </div>
+
                 <div class="project excel">
-                    <h3>Store Annual Sales Report</h3>
-                    <p>Comparing annual performance metrics across regional stores.</p>
-                    <a href="https://github.com/HarshalPatil7698/Store-Annual-Sales-Report">View Project</a>
+                    <div>
+                        <span class="project-tag">Excel • Financial Modeling</span>
+                        <h3>Sales &amp; Financial Analytics</h3>
+                        <p>FMCG domain analytical workbook tracking net sales, regional variance, and gross profit margins.</p>
+                    </div>
+                    <a href="https://github.com/HarshalPatil7698/Sales-and-Financial-Analytics-Using-Excel?tab=readme-ov-file" target="_blank" rel="noopener noreferrer">View Report →</a>
                 </div>
+
                 <div class="project powerbi">
-                    <h3>Customer Service Dashboard</h3>
-                    <p>Monitoring KPI performance and resolution times for support teams.</p>
-                    <a href="https://github.com/HarshalPatil7698/Customer-Service-Dashboard-Using-Excel">View Project</a>
+                    <div>
+                        <span class="project-tag">Power BI • E-Commerce</span>
+                        <h3>E-Commerce Sales &amp; Cohort Analysis</h3>
+                        <p>Interactive dashboard tracking order trends, category margins, and customer demographics.</p>
+                    </div>
+                    <a href="https://www.novypro.com/project/ecommerce-sales-dashboard-power-bi-2" target="_blank" rel="noopener noreferrer">Live Link →</a>
+                </div>
+
+                <div class="project excel">
+                    <div>
+                        <span class="project-tag">Excel • Operations KPIs</span>
+                        <h3>Customer Service &amp; SLA Dashboard</h3>
+                        <p>Monitoring ticket resolution times, SLA compliance, and agent KPI performance for support operations.</p>
+                    </div>
+                    <a href="https://github.com/HarshalPatil7698/Customer-Service-Dashboard-Using-Excel" target="_blank" rel="noopener noreferrer">View Project →</a>
                 </div>
             </div>
         </section>
@@ -410,39 +573,48 @@
         <section id="certs" style="margin-top: 80px;">
             <h2 class="section-title">Certifications</h2>
             <div class="cert-list">
-                <div class="cert"><a href="https://drive.google.com/file/d/1CKt5Kxt_mokqgEIqvzDkCwljSyUSScvV/view" target="_blank">Google Data Analytics Professional Certificate</a></div>
-                <div class="cert"><a href="https://drive.google.com/file/d/19B-mdHl2Z6fqvMywcCbQlvTkzq7dl2PD/view" target="_blank">Accenture Data Analytics Job Simulation</a></div>
-                <div class="cert"><a href="https://drive.google.com/file/d/1bW3RqYGuSUZUtDrvDbtYy0XtehRXWzDD/view" target="_blank">HackerRank SQL Baic </a></div>
-                  <div class="cert"><a href="https://drive.google.com/file/d/1bWRajbfYN4BMhHRxe16HI7uLI8i7HyAt/view" target="_blank">HackerRank SQL Intermediate</a></div>
-                <div class="cert"><a href="https://drive.google.com/file/d/1bUe0oJrStUWcZoNiY9ybXE5UTDYoBkcn/view" target="_blank">Codebasics Excel for Data Analytics</a></div>
-                <div class="cert"><a href="https://drive.google.com/file/d/105uicoPFPIMsMijpnxV09zJ3y06QR-Kr/view" target="_blank">Power BI Desktop (Maven Analytics)</a></div>
-                <div class="cert"><a href="https://drive.google.com/file/d/1WFL2ct0KmW7lPRVKfrCquhtbWAYFLmjK/view" target="_blank">Agile Project Management</a></div>
-                <div class="cert"><a href="https://drive.google.com/file/d/1CD0lBUqM-7Dp7Sb5X-wkS4xNunTN75Kx/view" target="_blank">MySQL for Data Science</a></div>
+                <div class="cert"><a href="https://drive.google.com/file/d/1WFL2ct0KmW7lPRVKfrCquhtbWAYFLmjK/view" target="_blank" rel="noopener noreferrer">Agile Project Management</a></div>
+                <div class="cert"><a href="https://drive.google.com/file/d/1CKt5Kxt_mokqgEIqvzDkCwljSyUSScvV/view" target="_blank" rel="noopener noreferrer">Google Data Analytics Professional Certificate</a></div>
+                <div class="cert"><a href="https://drive.google.com/file/d/1bWRajbfYN4BMhHRxe16HI7uLI8i7HyAt/view" target="_blank" rel="noopener noreferrer">HackerRank SQL Intermediate</a></div>
+                <div class="cert"><a href="https://drive.google.com/file/d/1bW3RqYGuSUZUtDrvDbtYy0XtehRXWzDD/view" target="_blank" rel="noopener noreferrer">HackerRank SQL Basic</a></div>
+                <div class="cert"><a href="https://drive.google.com/file/d/19B-mdHl2Z6fqvMywcCbQlvTkzq7dl2PD/view" target="_blank" rel="noopener noreferrer">Accenture Data Analytics Job Simulation</a></div>
+                <div class="cert"><a href="https://drive.google.com/file/d/105uicoPFPIMsMijpnxV09zJ3y06QR-Kr/view" target="_blank" rel="noopener noreferrer">Power BI Desktop (Maven Analytics)</a></div>
+                <div class="cert"><a href="https://drive.google.com/file/d/1bUe0oJrStUWcZoNiY9ybXE5UTDYoBkcn/view" target="_blank" rel="noopener noreferrer">Codebasics Excel for Data Analytics</a></div>
+                <div class="cert"><a href="https://drive.google.com/file/d/1CD0lBUqM-7Dp7Sb5X-wkS4xNunTN75Kx/view" target="_blank" rel="noopener noreferrer">MySQL for Data Science</a></div>
             </div>
         </section>
 
         <section id="contact" style="margin-top: 80px;">
             <h2 class="section-title">Get In Touch</h2>
+            <p style="text-align:center; color:#94a3b8; max-width:640px; margin:0 auto 20px;">
+                Open to Functional Business Analyst, Product Analyst &amp; Associate Product Manager roles in Mumbai and Pune.
+            </p>
             <div class="contact">
-                <a href="https://www.linkedin.com/in/harshal-patil-a36181208/"><i class="fab fa-linkedin"></i></a>
-                <a href="tel:+918379859689" title="Call Me">
-            <i class="fas fa-phone-alt"></i>
-            <a href="https://wa.me/918379859689?text=Hello%20Harshal,%20I%20saw%20your%20portfolio..." target="_blank" title="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-                <a href="https://github.com/HarshalPatil7698"><i class="fab fa-github"></i></a>
-                <a href="mailto:harshalp.pratap@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/harshal-patil-a36181208/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="tel:+918379859689" title="Call Me"><i class="fas fa-phone-alt"></i></a>
+                <a href="https://wa.me/918379859689?text=Hello%20Harshal,%20I%20reviewed%20your%20Business%20Analyst%20portfolio..." target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://github.com/HarshalPatil7698" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:harshalp.pratap@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </section>
     </div>
 
     <footer>
-        <p>© 2026 Harshal Patil | Mechanical Engineer & Data Enthusiast</p>
+        <p>© 2026 Harshal Patil | Functional Business Analyst • Telecom &amp; BFSI</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script>
-        const texts = ["Data Analyst", "Senior Executive - Jio", "Power BI Developer", "SQL Enthusiast"];
-        let count = 0; let index = 0; let current = ""; let letter = "";
+        const texts = [
+            "Functional Business Analyst",
+            "Product Launch Governance @ Jio",
+            "Telecom & BFSI Domain Specialist",
+            "BRD, FRD, BPMN, SQL & UAT Governance"
+        ];
+        let count = 0;
+        let index = 0;
+        let current = "";
+        let letter = "";
 
         (function type() {
             if (count === texts.length) count = 0;
@@ -450,10 +622,11 @@
             letter = current.slice(0, ++index);
             document.getElementById("typed").textContent = letter;
             if (letter.length === current.length) {
-                count++; index = 0;
-                setTimeout(type, 2000); 
+                count++;
+                index = 0;
+                setTimeout(type, 2000);
             } else {
-                setTimeout(type, 100);
+                setTimeout(type, 95);
             }
         })();
 
@@ -465,19 +638,22 @@
 
             for (let i = 0; i < x.length; i++) {
                 x[i].style.display = "none";
-                if (c === "all" || x[i].classList.contains(c)) x[i].style.display = "block";
+                if (c === "all" || x[i].classList.contains(c)) x[i].style.display = "flex";
             }
         }
 
-        particlesJS("particles-js", {
-            particles: {
-                number: { value: 60 },
-                color: { value: "#38bdf8" },
-                size: { value: 2 },
-                move: { speed: 1.5 },
-                line_linked: { enable: true, opacity: 0.1 }
-            }
-        });
+        if (typeof particlesJS !== "undefined") {
+            particlesJS("particles-js", {
+                particles: {
+                    number: { value: 60 },
+                    color: { value: "#38bdf8" },
+                    size: { value: 2 },
+                    move: { speed: 1.5 },
+                    line_linked: { enable: true, opacity: 0.1 }
+                }
+            });
+        }
     </script>
 </body>
+
 </html>
